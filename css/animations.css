@@ -1,9 +1,28 @@
 
 /* =====================================================
-   PORTFOLIO - ANIMATIONS STYLESHEET
+   PREMIUM PORTFOLIO - ADVANCED ANIMATIONS
+   Elegant / Modern / High-End Motion System
 ===================================================== */
 
-/* ================= LOADER ================= */
+
+/* =====================================================
+   01. GLOBAL MOTION VARIABLES
+===================================================== */
+
+:root {
+    --motion-fast: 0.2s;
+    --motion-normal: 0.35s;
+    --motion-smooth: 0.6s;
+    --motion-slow: 0.9s;
+
+    --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
+/* =====================================================
+   02. LOADER
+===================================================== */
 
 @keyframes loaderProgress {
     0% {
@@ -15,172 +34,585 @@
     }
 }
 
-/* ================= REVEAL ANIMATION ================= */
+@keyframes loaderGlow {
+    0%,
+    100% {
+        opacity: 0.45;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+.loader-progress {
+    animation:
+        loaderProgress 1.3s var(--ease-soft) infinite,
+        loaderGlow 1.2s ease-in-out infinite;
+}
+
+
+/* =====================================================
+   03. PREMIUM PAGE REVEAL
+===================================================== */
 
 .reveal {
     opacity: 0;
-    transform: translateY(35px);
+
+    transform:
+        translateY(45px)
+        scale(0.985);
+
+    filter: blur(5px);
+
     transition:
-        opacity 0.8s ease,
-        transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+        opacity 0.9s var(--ease-premium),
+        transform 0.9s var(--ease-premium),
+        filter 0.9s var(--ease-premium);
 }
 
 .reveal.active {
     opacity: 1;
-    transform: translateY(0);
+
+    transform:
+        translateY(0)
+        scale(1);
+
+    filter: blur(0);
 }
 
-/* Optional stagger classes */
+
+/* STAGGER */
 
 .reveal-delay-1 {
-    transition-delay: 0.1s;
+    transition-delay: 0.08s;
 }
 
 .reveal-delay-2 {
-    transition-delay: 0.2s;
+    transition-delay: 0.16s;
 }
 
 .reveal-delay-3 {
-    transition-delay: 0.3s;
+    transition-delay: 0.24s;
 }
 
 .reveal-delay-4 {
-    transition-delay: 0.4s;
+    transition-delay: 0.32s;
 }
 
-/* ================= HERO ANIMATIONS ================= */
+.reveal-delay-5 {
+    transition-delay: 0.40s;
+}
+
+.reveal-delay-6 {
+    transition-delay: 0.48s;
+}
+
+
+/* =====================================================
+   04. HERO ENTRANCE
+===================================================== */
+
+@keyframes heroContentReveal {
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(35px)
+            scale(0.98);
+
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1);
+
+        filter: blur(0);
+    }
+}
+
+.hero-content > * {
+    opacity: 0;
+
+    animation:
+        heroContentReveal
+        1s
+        var(--ease-premium)
+        forwards;
+}
+
+.hero-content > *:nth-child(1) {
+    animation-delay: 0.15s;
+}
+
+.hero-content > *:nth-child(2) {
+    animation-delay: 0.25s;
+}
+
+.hero-content > *:nth-child(3) {
+    animation-delay: 0.35s;
+}
+
+.hero-content > *:nth-child(4) {
+    animation-delay: 0.45s;
+}
+
+.hero-content > *:nth-child(5) {
+    animation-delay: 0.55s;
+}
+
+.hero-content > *:nth-child(6) {
+    animation-delay: 0.65s;
+}
+
+
+/* HERO VISUAL */
+
+@keyframes heroVisualReveal {
+    from {
+        opacity: 0;
+
+        transform:
+            translateY(45px)
+            scale(0.94)
+            rotateX(8deg);
+
+        filter: blur(10px);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translateY(0)
+            scale(1)
+            rotateX(0);
+
+        filter: blur(0);
+    }
+}
+
+.hero-visual {
+    opacity: 0;
+
+    animation:
+        heroVisualReveal
+        1.2s
+        0.35s
+        var(--ease-premium)
+        forwards;
+
+    perspective: 1200px;
+}
+
+
+/* =====================================================
+   05. HERO FLOATING ELEMENTS
+===================================================== */
 
 @keyframes heroFloat {
     0%,
     100% {
-        transform: translateY(0);
+        transform: translate3d(0, 0, 0);
     }
 
     50% {
-        transform: translateY(-15px);
+        transform: translate3d(0, -14px, 0);
     }
 }
 
-@keyframes heroGlow {
+@keyframes heroFloatRotate {
     0%,
     100% {
-        box-shadow: 0 0 15px rgba(167, 139, 250, 0.12);
+        transform:
+            translate3d(0, 0, 0)
+            rotate(0deg);
     }
 
     50% {
-        box-shadow: 0 0 35px rgba(167, 139, 250, 0.3);
+        transform:
+            translate3d(0, -12px, 0)
+            rotate(2deg);
     }
 }
 
 .floating-one {
-    animation: heroFloat 4s ease-in-out infinite;
+    animation:
+        heroFloat
+        5s
+        ease-in-out
+        infinite;
 }
 
 .floating-two {
-    animation: heroFloat 5s ease-in-out infinite;
-    animation-delay: 0.5s;
+    animation:
+        heroFloatRotate
+        6s
+        0.5s
+        ease-in-out
+        infinite;
 }
 
 .floating-three {
-    animation: heroFloat 4.5s ease-in-out infinite;
-    animation-delay: 1s;
+    animation:
+        heroFloat
+        5.5s
+        1s
+        ease-in-out
+        infinite;
+}
+
+
+/* =====================================================
+   06. PROFILE CARD PREMIUM GLOW
+===================================================== */
+
+@keyframes profileGlow {
+    0%,
+    100% {
+        box-shadow:
+            0 15px 45px rgba(0, 0, 0, 0.08),
+            0 0 0 rgba(167, 139, 250, 0);
+    }
+
+    50% {
+        box-shadow:
+            0 22px 60px rgba(0, 0, 0, 0.13),
+            0 0 45px rgba(167, 139, 250, 0.14);
+    }
 }
 
 .profile-card {
-    animation: heroGlow 5s ease-in-out infinite;
+    animation:
+        profileGlow
+        6s
+        ease-in-out
+        infinite;
+
+    transition:
+        transform 0.6s var(--ease-premium),
+        box-shadow 0.6s var(--ease-premium);
 }
 
-/* ================= AVAILABILITY DOT ================= */
+.profile-card:hover {
+    transform:
+        translateY(-8px)
+        scale(1.01);
+}
+
+
+/* =====================================================
+   07. PROFILE IMAGE HOVER DEPTH
+===================================================== */
+
+.profile-placeholder {
+    overflow: hidden;
+}
+
+.profile-placeholder img {
+    transition:
+        transform 0.8s var(--ease-premium),
+        filter 0.8s var(--ease-premium);
+}
+
+.profile-card:hover .profile-placeholder img {
+    transform: scale(1.045);
+}
+
+
+/* =====================================================
+   08. AVAILABILITY DOT
+===================================================== */
 
 @keyframes availabilityPulse {
     0% {
-        box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.5);
+        box-shadow:
+            0 0 0 0 rgba(74, 222, 128, 0.45);
     }
 
     70% {
-        box-shadow: 0 0 0 10px rgba(74, 222, 128, 0);
+        box-shadow:
+            0 0 0 9px rgba(74, 222, 128, 0);
     }
 
     100% {
-        box-shadow: 0 0 0 0 rgba(74, 222, 128, 0);
+        box-shadow:
+            0 0 0 0 rgba(74, 222, 128, 0);
     }
 }
 
 .availability-dot {
-    animation: availabilityPulse 2s infinite;
+    animation:
+        availabilityPulse
+        2.2s
+        ease-out
+        infinite;
 }
 
-/* ================= TYPEWRITER CURSOR ================= */
+
+/* =====================================================
+   09. TYPEWRITER CURSOR
+===================================================== */
 
 #typewriter::after {
     content: "|";
+
     color: var(--accent-color);
+
     margin-left: 4px;
-    animation: cursorBlink 0.8s steps(2, start) infinite;
+
+    animation:
+        cursorBlink
+        0.85s
+        steps(2, start)
+        infinite;
 }
 
 @keyframes cursorBlink {
-    to {
-        visibility: hidden;
+    0%,
+    45% {
+        opacity: 1;
+    }
+
+    50%,
+    100% {
+        opacity: 0;
     }
 }
 
-/* ================= SECTION DECORATION ================= */
+
+/* =====================================================
+   10. PREMIUM SECTION BACKGROUND GLOW
+===================================================== */
+
+.about-section,
+.skills-section,
+.projects-section,
+.contact-section {
+    position: relative;
+    isolation: isolate;
+}
 
 .about-section::before,
 .skills-section::before,
+.projects-section::before,
 .contact-section::before {
+
     content: "";
+
     position: absolute;
-    width: 300px;
-    height: 300px;
+
+    width: 420px;
+    height: 420px;
+
     border-radius: 50%;
-    background: var(--accent-color);
-    opacity: 0.035;
-    filter: blur(100px);
+
+    background:
+        radial-gradient(
+            circle,
+            var(--accent-color),
+            transparent 68%
+        );
+
+    opacity: 0.045;
+
+    filter: blur(70px);
+
     pointer-events: none;
-    right: -150px;
+
+    right: -210px;
     top: 10%;
+
+    z-index: -1;
+
+    animation:
+        ambientGlow
+        10s
+        ease-in-out
+        infinite alternate;
 }
 
-/* ================= CARD ANIMATIONS ================= */
+@keyframes ambientGlow {
+    from {
+        transform: translate3d(0, 0, 0) scale(0.9);
+    }
+
+    to {
+        transform: translate3d(-40px, 30px, 0) scale(1.08);
+    }
+}
+
+
+/* =====================================================
+   11. PREMIUM CARD SYSTEM
+===================================================== */
 
 .about-info-card,
 .education-card,
 .skill-card,
 .project-card,
 .contact-link {
+
     will-change: transform;
-}
 
-.about-info-card,
-.education-card,
-.skill-card,
-.project-card {
     transition:
-        transform 0.35s ease,
-        border-color 0.35s ease,
-        box-shadow 0.35s ease;
+        transform 0.45s var(--ease-premium),
+        border-color 0.45s ease,
+        box-shadow 0.45s var(--ease-premium),
+        background 0.45s ease;
 }
 
+
+/* CARD HOVER */
+
+.about-info-card:hover,
+.education-card:hover,
 .skill-card:hover,
-.project-card:hover,
-.education-card:hover {
-    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
+.project-card:hover {
+
+    transform:
+        translateY(-7px);
+
+    box-shadow:
+        0 22px 55px rgba(0, 0, 0, 0.12);
 }
 
-/* ================= PROJECT VISUAL ANIMATIONS ================= */
+
+/* =====================================================
+   12. CARD SHINE EFFECT
+===================================================== */
+
+.skill-card,
+.project-card,
+.education-card,
+.about-info-card {
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+.skill-card::before,
+.project-card::before,
+.education-card::before,
+.about-info-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -130%;
+
+    width: 70%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.08),
+            transparent
+        );
+
+    transform:
+        skewX(-20deg);
+
+    transition:
+        left 0.8s var(--ease-premium);
+
+    pointer-events: none;
+}
+
+.skill-card:hover::before,
+.project-card:hover::before,
+.education-card:hover::before,
+.about-info-card:hover::before {
+    left: 150%;
+}
+
+
+/* =====================================================
+   13. SKILL CARD ICON MICRO MOTION
+===================================================== */
+
+.skill-card i,
+.skill-card svg,
+.skill-card .skill-icon {
+
+    transition:
+        transform 0.45s var(--ease-premium),
+        filter 0.45s ease;
+}
+
+.skill-card:hover i,
+.skill-card:hover svg,
+.skill-card:hover .skill-icon {
+
+    transform:
+        translateY(-4px)
+        scale(1.08);
+
+    filter:
+        drop-shadow(
+            0 7px 14px
+            rgba(167, 139, 250, 0.25)
+        );
+}
+
+
+/* =====================================================
+   14. PROJECT VISUAL PREMIUM MOTION
+===================================================== */
+
+.project-visual {
+    overflow: hidden;
+}
+
+.project-visual img {
+
+    transition:
+        transform 0.9s var(--ease-premium),
+        filter 0.9s ease;
+}
+
+.project-card:hover .project-visual img {
+
+    transform:
+        scale(1.045);
+
+    filter:
+        brightness(1.04);
+}
+
+
+/* =====================================================
+   15. CAREBRIDGE VISUAL
+===================================================== */
 
 .carebridge-circle {
-    animation: rotateCircle 18s linear infinite;
+    animation:
+        rotateCircle
+        20s
+        linear
+        infinite;
 }
 
 .circle-two {
-    animation-direction: reverse;
-    animation-duration: 14s;
+    animation:
+        rotateCircle
+        15s
+        linear
+        infinite
+        reverse;
 }
 
 @keyframes rotateCircle {
+
     from {
         transform: rotate(0deg);
     }
@@ -190,29 +622,52 @@
     }
 }
 
+
+/* MEDICAL ICON */
+
 .mock-medical-icon {
-    animation: medicalPulse 2.5s ease-in-out infinite;
+
+    animation:
+        medicalPulse
+        3s
+        ease-in-out
+        infinite;
+
+    transform-origin: center;
 }
 
 @keyframes medicalPulse {
+
     0%,
     100% {
-        transform: scale(1);
+        transform:
+            scale(1)
+            rotate(0deg);
     }
 
     50% {
-        transform: scale(1.12);
+        transform:
+            scale(1.1)
+            rotate(2deg);
     }
 }
 
+
+/* ACTIVE SLOT */
+
 .active-slot {
-    animation: slotPulse 2s ease-in-out infinite;
+    animation:
+        slotPulse
+        2.4s
+        ease-in-out
+        infinite;
 }
 
 @keyframes slotPulse {
+
     0%,
     100% {
-        opacity: 0.5;
+        opacity: 0.55;
     }
 
     50% {
@@ -220,106 +675,487 @@
     }
 }
 
+
+/* SWAP CENTER */
+
 .swap-center {
-    animation: swapPulse 3s ease-in-out infinite;
+    animation:
+        swapPulse
+        4s
+        ease-in-out
+        infinite;
 }
 
 @keyframes swapPulse {
+
     0%,
     100% {
-        transform: rotate(0deg) scale(1);
+        transform:
+            rotate(0deg)
+            scale(1);
     }
 
     50% {
-        transform: rotate(180deg) scale(1.08);
+        transform:
+            rotate(180deg)
+            scale(1.08);
     }
 }
 
-/* ================= BUTTON ANIMATIONS ================= */
+
+/* =====================================================
+   16. PREMIUM BUTTON SYSTEM
+===================================================== */
 
 .btn-primary,
 .btn-secondary {
+
     position: relative;
+
     overflow: hidden;
+
+    isolation: isolate;
+
+    transition:
+        transform 0.3s var(--ease-premium),
+        box-shadow 0.3s var(--ease-premium),
+        background 0.3s ease;
 }
 
-.btn-primary::before {
+
+/* BUTTON LIFT */
+
+.btn-primary:hover,
+.btn-secondary:hover {
+
+    transform:
+        translateY(-3px);
+}
+
+
+/* BUTTON PRESS */
+
+.btn-primary:active,
+.btn-secondary:active {
+
+    transform:
+        translateY(0)
+        scale(0.97);
+}
+
+
+/* SHINE */
+
+.btn-primary::before,
+.btn-secondary::before {
+
     content: "";
+
     position: absolute;
+
     top: 0;
-    left: -120%;
-    width: 60%;
+    left: -130%;
+
+    width: 70%;
     height: 100%;
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(255, 255, 255, 0.22),
-        transparent
-    );
-    transform: skewX(-20deg);
-    transition: left 0.6s ease;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255, 255, 255, 0.22),
+            transparent
+        );
+
+    transform:
+        skewX(-20deg);
+
+    transition:
+        left 0.7s var(--ease-premium);
+
+    pointer-events: none;
 }
 
-.btn-primary:hover::before {
+.btn-primary:hover::before,
+.btn-secondary:hover::before {
     left: 150%;
 }
 
+
+/* BUTTON TEXT */
+
 .btn-primary span,
 .btn-secondary span {
+
     display: inline-block;
-    transition: transform 0.3s ease;
+
+    transition:
+        transform 0.35s var(--ease-premium);
 }
 
 .btn-primary:hover span,
 .btn-secondary:hover span {
-    transform: translate(3px, -3px);
+
+    transform:
+        translate(3px, -2px);
 }
 
-/* ================= NAVIGATION ANIMATION ================= */
+
+/* =====================================================
+   17. NAVIGATION PREMIUM UNDERLINE
+===================================================== */
+
+.nav-link {
+
+    position: relative;
+
+    transition:
+        color 0.3s ease;
+}
 
 .nav-link::after {
-    transform-origin: left;
+
+    transform-origin: left center;
+
+    transform:
+        scaleX(0);
+
+    transition:
+        transform 0.4s var(--ease-premium);
 }
 
-/* ================= DETAILS ANIMATION ================= */
+.nav-link:hover::after {
+
+    transform:
+        scaleX(1);
+}
+
+
+/* =====================================================
+   18. CONTACT LINK MOTION
+===================================================== */
+
+.contact-link {
+
+    transition:
+        transform 0.4s var(--ease-premium),
+        box-shadow 0.4s ease,
+        border-color 0.4s ease;
+}
+
+.contact-link:hover {
+
+    transform:
+        translateX(6px);
+
+    box-shadow:
+        0 14px 35px rgba(0, 0, 0, 0.09);
+}
+
+
+/* ICON */
+
+.contact-link i,
+.contact-link svg {
+
+    transition:
+        transform 0.4s var(--ease-premium);
+}
+
+.contact-link:hover i,
+.contact-link:hover svg {
+
+    transform:
+        translateX(4px)
+        scale(1.08);
+}
+
+
+/* =====================================================
+   19. PROJECT ACTION ICON
+===================================================== */
+
+.project-actions a svg,
+.project-actions button svg {
+
+    transition:
+        transform 0.35s var(--ease-premium);
+}
+
+.project-actions a:hover svg,
+.project-actions button:hover svg {
+
+    transform:
+        translate(3px, -3px);
+}
+
+
+/* =====================================================
+   20. DETAILS ANIMATION
+===================================================== */
 
 .project-detail-body,
 .education-placeholder {
-    animation: detailsAppear 0.35s ease both;
+
+    animation:
+        detailsAppear
+        0.5s
+        var(--ease-premium)
+        both;
 }
 
 @keyframes detailsAppear {
+
     from {
+
         opacity: 0;
-        transform: translateY(-8px);
+
+        transform:
+            translateY(-12px)
+            scale(0.98);
+
+        filter:
+            blur(3px);
     }
 
     to {
+
         opacity: 1;
-        transform: translateY(0);
+
+        transform:
+            translateY(0)
+            scale(1);
+
+        filter:
+            blur(0);
     }
 }
 
-/* ================= FLOATING PARTICLE SUPPORT ================= */
 
-#particles {
-    opacity: 0.7;
+/* =====================================================
+   21. TEXT HOVER SHIMMER
+===================================================== */
+
+.gradient-text {
+
+    background-size:
+        200% auto;
+
+    animation:
+        textShimmer
+        5s
+        linear
+        infinite;
 }
 
-/* ================= REDUCED MOTION ACCESSIBILITY ================= */
+@keyframes textShimmer {
+
+    0% {
+        background-position: 0% center;
+    }
+
+    100% {
+        background-position: 200% center;
+    }
+}
+
+
+/* =====================================================
+   22. SCROLL INDICATOR
+===================================================== */
+
+@keyframes scrollIndicator {
+
+    0% {
+        transform:
+            translateY(-5px);
+
+        opacity: 0;
+    }
+
+    30% {
+        opacity: 1;
+    }
+
+    70% {
+        opacity: 1;
+    }
+
+    100% {
+        transform:
+            translateY(8px);
+
+        opacity: 0;
+    }
+}
+
+.scroll-indicator span {
+
+    animation:
+        scrollIndicator
+        2s
+        ease-in-out
+        infinite;
+}
+
+
+/* =====================================================
+   23. PARTICLES
+===================================================== */
+
+#particles {
+
+    opacity: 0.65;
+
+    transition:
+        opacity 0.5s ease;
+}
+
+
+/* =====================================================
+   24. PREMIUM CURSOR GLOW
+   Works if element #cursor-glow exists
+===================================================== */
+
+#cursor-glow {
+
+    position: fixed;
+
+    width: 260px;
+    height: 260px;
+
+    border-radius: 50%;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(167, 139, 250, 0.09),
+            transparent 70%
+        );
+
+    transform:
+        translate(-50%, -50%);
+
+    filter:
+        blur(20px);
+
+    opacity: 0;
+
+    transition:
+        opacity 0.4s ease;
+
+    z-index: 9999;
+}
+
+body:hover #cursor-glow {
+    opacity: 1;
+}
+
+
+/* =====================================================
+   25. PAGE SECTION TRANSITION
+===================================================== */
+
+.section-heading h2 {
+
+    transition:
+        transform 0.6s var(--ease-premium);
+}
+
+.section-heading:hover h2 {
+
+    transform:
+        translateX(4px);
+}
+
+
+/* =====================================================
+   26. IMAGE / MEDIA HOVER
+===================================================== */
+
+img {
+
+    transition:
+        transform 0.6s var(--ease-premium);
+}
+
+a:hover img {
+
+    transform:
+        scale(1.025);
+}
+
+
+/* =====================================================
+   27. MOBILE MOTION CONTROL
+===================================================== */
+
+@media (max-width: 768px) {
+
+    .profile-card:hover {
+        transform: none;
+    }
+
+    .about-info-card:hover,
+    .education-card:hover,
+    .skill-card:hover,
+    .project-card:hover {
+        transform:
+            translateY(-3px);
+    }
+
+    .contact-link:hover {
+        transform:
+            translateX(3px);
+    }
+
+    .floating-one,
+    .floating-two,
+    .floating-three {
+        animation-duration: 7s;
+    }
+}
+
+
+/* =====================================================
+   28. REDUCED MOTION ACCESSIBILITY
+===================================================== */
 
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
+
         scroll-behavior: auto !important;
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
+
+        animation-duration:
+            0.01ms !important;
+
+        animation-iteration-count:
+            1 !important;
+
+        transition-duration:
+            0.01ms !important;
     }
 
     .reveal {
+
         opacity: 1;
+
         transform: none;
+
+        filter: none;
+    }
+
+    .profile-card,
+    .floating-one,
+    .floating-two,
+    .floating-three,
+    .gradient-text {
+
+        animation: none !important;
     }
 }

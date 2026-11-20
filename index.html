@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -34,9 +33,75 @@
     <link rel="stylesheet" href="css/animations.css">
     <link rel="stylesheet" href="css/responsive.css">
 
+    <!-- NR LOGO STYLES -->
+
+    <style>
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .logo-mark {
+            width: 44px;
+            height: 44px;
+            flex-shrink: 0;
+            transition: transform .35s ease;
+        }
+
+        .logo:hover .logo-mark {
+            transform: rotate(-6deg) scale(1.06);
+        }
+
+        /* loader version */
+        .loader-logo {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loader-logo .logo-mark {
+            width: 84px;
+            height: 84px;
+        }
+
+        @media (max-width: 480px) {
+            .nav-container .logo-mark {
+                width: 38px;
+                height: 38px;
+            }
+        }
+    </style>
+
 </head>
 
 <body>
+
+    <!-- =====================================
+         NR LOGO DEFINITION (reused everywhere)
+    ====================================== -->
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#8b5cf6" />
+                <stop offset="1" stop-color="#22d3ee" />
+            </linearGradient>
+            <symbol id="logo-nr" viewBox="0 0 40 40">
+                <rect x="2" y="2" width="36" height="36" rx="10"
+                    fill="none" stroke="url(#logoGrad)" stroke-width="2" />
+                <!-- N -->
+                <path d="M8 28V12l9 16V12" fill="none" stroke="url(#logoGrad)"
+                    stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+                <!-- R -->
+                <path d="M23 28V12h4.5a4 4 0 0 1 0 8H23M27.5 20L32 28" fill="none"
+                    stroke="url(#logoGrad)" stroke-width="2.8"
+                    stroke-linecap="round" stroke-linejoin="round" />
+                <circle cx="33" cy="8" r="1.8" fill="url(#logoGrad)" />
+            </symbol>
+        </defs>
+    </svg>
 
     <!-- =====================================
          LOADING SCREEN
@@ -46,7 +111,9 @@
 
         <div class="loader-content">
 
-            <div class="loader-logo">RNK<span>.</span></div>
+            <div class="loader-logo">
+                <svg class="logo-mark" role="img" aria-label="NR"><use href="#logo-nr" /></svg>
+            </div>
 
             <div class="loader-line">
                 <span></span>
@@ -74,8 +141,8 @@
 
         <div class="nav-container">
 
-            <a href="#home" class="logo">
-                RNK<span>.</span>
+            <a href="#home" class="logo" aria-label="NR - Home">
+                <svg class="logo-mark" aria-hidden="true"><use href="#logo-nr" /></svg>
             </a>
 
             <nav class="nav-menu" id="navLinks">
@@ -157,11 +224,19 @@
                         HELLO, I'M
                     </p>
 
-                    <h1>
-                        REDDI<br>
-                        NAVADEEP<br>
-                        <span>KUMAR.</span>
-                    </h1>
+                    <h1 style="
+    font-family: 'Arial Black', sans-serif;
+    font-weight: 900;
+    letter-spacing: -3px;
+    text-shadow:
+        2px 2px 0 #888,
+        4px 4px 0 #666,
+        6px 6px 0 #444,
+        8px 8px 15px rgba(0,0,0,0.35);
+">
+    NAVADEEP<br>
+    <span>REDDI.</span>
+</h1>
 
                     <h2 class="hero-role">
                         Java Developer
@@ -226,78 +301,78 @@
                 </div>
 
 
-               
-<!-- HERO RIGHT VISUAL -->
 
-<div class="hero-visual reveal">
+                <!-- HERO RIGHT VISUAL -->
 
-    <div class="profile-card">
+                <div class="hero-visual reveal">
 
-        <div class="profile-card-top">
+                    <div class="profile-card">
 
-            <span>DEVELOPER PROFILE</span>
+                        <div class="profile-card-top">
 
-            <span class="profile-status">
-                AVAILABLE
-            </span>
+                            <span>DEVELOPER PROFILE</span>
 
-        </div>
+                            <span class="profile-status">
+                                AVAILABLE
+                            </span>
 
-        <div class="profile-image-wrapper">
+                        </div>
 
-            <img
-                src="assets/images/profile.jpeg"
-                alt="Reddi Navadeep Kumar"
-                class="profile-image"
-            >
+                        <div class="profile-image-wrapper">
 
-        </div>
+                            <img
+                                src="assets/images/profile.jpeg"
+                                alt="Reddi Navadeep Kumar"
+                                class="profile-image"
+                            >
 
-        <div class="profile-card-info">
+                        </div>
 
-            <h3>Reddi Navadeep Kumar</h3>
+                        <div class="profile-card-info">
 
-            <p>Java Developer | Software Engineer</p>
+                            <h3>Reddi Navadeep Kumar</h3>
 
-        </div>
+                            <p>Java Developer | Software Engineer</p>
 
-        <div class="profile-card-bottom">
+                        </div>
 
-            <span>BASED IN</span>
+                        <div class="profile-card-bottom">
 
-            <strong>HYDERABAD, INDIA</strong>
+                            <span>BASED IN</span>
 
-        </div>
+                            <strong>HYDERABAD, INDIA</strong>
 
-    </div>
+                        </div>
 
-    <div class="floating-element floating-one">
-        JAVA
-    </div>
+                    </div>
 
-    <div class="floating-element floating-two">
-        SQL
-    </div>
+                    <div class="floating-element floating-one">
+                        JAVA
+                    </div>
 
-    <div class="floating-element floating-three">
-        &lt;/&gt;
-    </div>
+                    <div class="floating-element floating-two">
+                        SQL
+                    </div>
 
-</div>
+                    <div class="floating-element floating-three">
+                        &lt;/&gt;
+                    </div>
 
-</div>
+                </div>
 
-<div class="hero-bottom">
+            </div>
 
-    <span>SCROLL TO EXPLORE</span>
+            <div class="hero-bottom">
 
-    <span class="scroll-line"></span>
+                <span>SCROLL TO EXPLORE</span>
 
-    <span>01 — 06</span>
+                <span class="scroll-line"></span>
 
-</div>
+                <span>01 — 06</span>
 
-</section>
+            </div>
+
+        </section>
 
 
 
@@ -1506,8 +1581,8 @@
 
             <div class="footer-brand">
 
-                <a href="#home" class="logo">
-                    RNK<span>.</span>
+                <a href="#home" class="logo" aria-label="NR - Home">
+                    <svg class="logo-mark" aria-hidden="true"><use href="#logo-nr" /></svg>
                 </a>
 
                 <p>
