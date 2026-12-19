@@ -74,9 +74,22 @@
         }
     </style>
 
+<style>
+.skip-main{position:fixed;z-index:99999;top:8px;left:8px;background:white;color:#102448;padding:12px 18px;border-radius:8px;transform:translateY(-180%)}
+.skip-main:focus{transform:none}
+:where(a,button,summary,input):focus-visible{outline:3px solid #2699dd;outline-offset:4px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+.hero-content h1{font-size:clamp(2.45rem,7vw,6.3rem);letter-spacing:-.055em;line-height:1.03}
+.featured-case{background:#092c3c;color:#f5fcff;border-radius:20px;padding:clamp(20px,4vw,44px);margin-bottom:32px}
+.featured-case h3{font-size:clamp(1.8rem,4vw,3rem);margin:.6em 0 .3em}
+.featured-case p{max-width:58ch;color:#d6ecf4;line-height:1.65}
+.featured-case a{display:inline-block;color:#91f6d6;padding:14px 22px 6px 0;text-decoration:underline;text-underline-offset:5px}
+.featured-case small{letter-spacing:.15em;color:#91f6d6}
+</style>
 </head>
 
 <body>
+<a class="skip-main" href="#work-start">Skip to content</a>
 
     <!-- =====================================
          NR LOGO DEFINITION (reused everywhere)
@@ -198,7 +211,7 @@
          MAIN CONTENT
     ====================================== -->
 
-    <main>
+    <main id="work-start" tabindex="-1">
 
 
         <!-- =====================================
@@ -224,16 +237,7 @@
                         HELLO, I'M
                     </p>
 
-                    <h1 style="
-    font-family: 'Arial Black', sans-serif;
-    font-weight: 900;
-    letter-spacing: -3px;
-    text-shadow:
-        2px 2px 0 #888,
-        4px 4px 0 #666,
-        6px 6px 0 #444,
-        8px 8px 15px rgba(0,0,0,0.35);
-">
+                    <h1>
     NAVADEEP<br>
     <span>REDDI.</span>
 </h1>
@@ -244,12 +248,7 @@
                         Software Engineer
                     </h2>
 
-                    <p class="hero-description">
-                        I enjoy transforming logical thinking into
-                        meaningful software. Focused on Java,
-                        backend development, problem solving and
-                        building reliable applications.
-                    </p>
+                    <p class="hero-description">I build Java APIs and React interfaces. My current focus is keeping roadside assistance requests consistent when several mechanics respond at once.</p>
 
                     <div class="hero-typewriter">
 
@@ -292,9 +291,7 @@
                             LinkedIn ↗
                         </a>
 
-                        <a href="mailto:navadeepreddi20@gmail.com">
-                            Email ↗
-                        </a>
+                        <a href="#contact">Contact ↓</a>
 
                     </div>
 
@@ -600,23 +597,7 @@
 
                             </div>
 
-                            <details class="education-extra">
-
-                                <summary>
-                                    Academic memories & certificates
-                                </summary>
-
-                                <div class="education-placeholder">
-
-                                    <span>＋</span>
-
-                                    <p>
-                                        Add college photographs and certificates here.
-                                    </p>
-
-                                </div>
-
-                            </details>
+                            
 
                         </div>
 
@@ -660,30 +641,11 @@
                                     <strong>PCM</strong>
                                 </div>
 
-                                <div>
-                                    <span>MARKS</span>
-                                    <strong>To be updated</strong>
-                                </div>
+                                
 
                             </div>
 
-                            <details class="education-extra">
-
-                                <summary>
-                                    Academic memories & certificates
-                                </summary>
-
-                                <div class="education-placeholder">
-
-                                    <span>＋</span>
-
-                                    <p>
-                                        Add intermediate certificates and photographs.
-                                    </p>
-
-                                </div>
-
-                            </details>
+                            
 
                         </div>
 
@@ -727,30 +689,11 @@
                                     <strong>AP State Board</strong>
                                 </div>
 
-                                <div>
-                                    <span>MARKS</span>
-                                    <strong>To be updated</strong>
-                                </div>
+                                
 
                             </div>
 
-                            <details class="education-extra">
-
-                                <summary>
-                                    Academic memories & certificates
-                                </summary>
-
-                                <div class="education-placeholder">
-
-                                    <span>＋</span>
-
-                                    <p>
-                                        Add school memories and certificates.
-                                    </p>
-
-                                </div>
-
-                            </details>
+                            
 
                         </div>
 
@@ -1093,6 +1036,13 @@
             </div>
 
 
+            <article class="featured-case">
+                <small>FEATURED / SPRING BOOT + REACT</small>
+                <h3>RescueLink</h3>
+                <p>From a driver’s first request to a mechanic’s arrival, follow a roadside job through assignment, live status changes and service history.</p>
+                <a href="https://rescuelink-theta.vercel.app/">Try the demo ↗</a>
+                <a href="https://github.com/navadeepreddi14/RescueLink">Read the code ↗</a>
+            </article>
             <div class="projects-grid">
 
 
@@ -1191,12 +1141,7 @@
                                     HTML, CSS and JavaScript.
                                 </p>
 
-                                <h4>Repository</h4>
-
-                                <p>
-                                    Add your GitHub repository URL
-                                    after publishing the project.
-                                </p>
+                                
 
                             </div>
 
@@ -1204,13 +1149,10 @@
 
                         <div class="project-actions">
 
-                            <a href="https://github.com/navadeepreddi14"
+                            <a href="https://github.com/navadeepreddi14/carebridge"
                                 target="_blank"
                                 rel="noopener noreferrer">
-                                GitHub Profile ↗
-                            </a>
-
-                            <span>Repository link to be updated</span>
+                                View CareBridge code ↗</a>
 
                         </div>
 
@@ -1320,7 +1262,7 @@
                                 GitHub Profile ↗
                             </a>
 
-                            <span>Repository link to be updated</span>
+                            
 
                         </div>
 
@@ -1422,7 +1364,7 @@
                                 GitHub Profile ↗
                             </a>
 
-                            <span>Repository link to be updated</span>
+                            
 
                         </div>
 
@@ -1502,31 +1444,14 @@
                         opportunities.
                     </p>
 
-                    <a href="mailto:navadeepreddi20@gmail.com"
-                        class="btn-primary">
-
-                        Send Me an Email <span>↗</span>
-
-                    </a>
+                    <a href="https://www.linkedin.com/in/reddi-navadeep-kumar-802945272/" class="btn-primary">Connect on LinkedIn ↗</a>
 
                 </div>
 
 
                 <div class="contact-links">
 
-                    <a href="mailto:navadeepreddi20@gmail.com"
-                        class="contact-link">
-
-                        <span class="contact-link-icon">@</span>
-
-                        <div>
-                            <small>EMAIL</small>
-                            <strong>navadeepreddi20@gmail.com</strong>
-                        </div>
-
-                        <span class="contact-arrow">↗</span>
-
-                    </a>
+                    
 
 
                     <a href="https://github.com/navadeepreddi14"
