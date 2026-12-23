@@ -471,9 +471,7 @@
         grid-template-columns: 1fr;
     }
 
-    .project-visual {
-        min-height: 270px;
-    }
+    .project-visual { height: 220px; min-height: 0; }
 
     .project-content {
         padding: 27px;
@@ -759,9 +757,12 @@
 
     /* ================= PROJECTS ================= */
 
-    .project-visual {
-        min-height: 230px;
-    }
+    .project-visual { height: 205px; min-height: 0; padding: 12px; }
+    .workflow-panel { padding: 13px; }
+    .workflow-stages { gap: 5px; margin: 16px 0 12px; }
+    .workflow-stages > div { padding: 8px 6px; }
+    .workflow-foot { gap: 5px; padding-top: 10px; font-size: .66rem; }
+    .project-review { text-align: center; }
 
     .project-content {
         padding: 21px;
