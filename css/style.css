@@ -1770,3 +1770,26 @@ summary:focus-visible {
 [hidden] {
     display: none !important;
 }
+
+/* SECUREVAULT — actual deployed application preview */
+.securevault-visual {
+    background: linear-gradient(135deg, #151a35, #443472 60%, #201e43);
+    min-height: 300px;
+}
+.securevault-art {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: grid;
+    place-items: center;
+    padding: 20px 0 24px;
+}
+.securevault-art img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 590px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, .24);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, .3);
+}
