@@ -1,0 +1,27 @@
+/* Profile photograph only: restrained 3D depth with pointer parallax. */
+.profile-image-wrapper {
+    position: relative;
+    isolation: isolate;
+    box-shadow: 0 10px 24px rgba(0,0,0,.25), 0 0 0 1px rgba(167,139,250,.22);
+    transform: perspective(900px) rotateX(var(--portrait-rx,0deg)) rotateY(var(--portrait-ry,0deg));
+    transform-origin: center;
+    transition: transform 280ms cubic-bezier(.2,.7,.2,1), box-shadow 280ms ease;
+}
+.profile-image-wrapper img {
+    transform: translate3d(var(--portrait-x,0px),var(--portrait-y,0px),0) scale(var(--portrait-scale,1));
+    transition: transform 280ms cubic-bezier(.2,.7,.2,1);
+}
+.profile-image-wrapper::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    background: radial-gradient(circle at var(--portrait-light-x,50%) var(--portrait-light-y,50%),rgba(255,255,255,.19),transparent 58%);
+    opacity: var(--portrait-glare,0);
+    transition: opacity 280ms ease;
+}
+@media (prefers-reduced-motion:reduce) {
+    .profile-image-wrapper, .profile-image-wrapper img { transform: none !important; transition: none !important; }
+    .profile-image-wrapper::after { opacity:0 !important; }
+}
