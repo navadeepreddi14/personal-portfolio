@@ -2,13 +2,11 @@ name: Portfolio browser checks
 on:
   pull_request:
     branches: [main]
-  push:
-    branches: [systems-in-motion-2027]
 permissions:
   contents: read
 jobs:
   browser:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
