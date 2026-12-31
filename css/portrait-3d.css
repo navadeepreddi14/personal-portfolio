@@ -1,4 +1,6 @@
 /* Profile photograph only: restrained 3D depth with pointer parallax. */
+/* Flatten the original card's 3D context so its background cannot intersect the tilted photo. */
+.profile-card { transform-style: flat; }
 .profile-image-wrapper {
     position: relative;
     isolation: isolate;
@@ -8,7 +10,7 @@
     transition: transform 280ms cubic-bezier(.2,.7,.2,1), box-shadow 280ms ease;
 }
 .profile-image-wrapper img {
-    transform: translate3d(var(--portrait-x,0px),var(--portrait-y,0px),0) scale(var(--portrait-scale,1));
+    transform: translate(var(--portrait-x,0px),var(--portrait-y,0px)) scale(var(--portrait-scale,1));
     transition: transform 280ms cubic-bezier(.2,.7,.2,1);
 }
 .profile-image-wrapper::after {
